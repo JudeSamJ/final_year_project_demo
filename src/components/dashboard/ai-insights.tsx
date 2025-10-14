@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import {
   handleTextUpdateAnalysis,
   handleDelayPrediction,
@@ -54,7 +55,7 @@ function SubmitButton() {
 }
 
 export default function AiInsights({ tasks }: { tasks: Task[] }) {
-  const [textState, formAction] = useFormState(
+  const [textState, formAction] = useActionState(
     handleTextUpdateAnalysis,
     initialTextState
   );

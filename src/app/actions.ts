@@ -57,7 +57,9 @@ export async function handleDelayPrediction(
     ${tasks
       .map(
         (task) =>
-          `- Task: ${task.name}, Status: ${task.status}, Start: ${task.startDate.toLocaleDateString()}, End: ${task.endDate.toLocaleDateCSTring()}`
+          `- Task: ${task.name}, Status: ${
+            task.status
+          }, Start: ${task.startDate.toLocaleDateString()}, End: ${task.endDate.toLocaleDateString()}`
       )
       .join("\n")}
     `;
