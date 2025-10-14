@@ -33,7 +33,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { AppLogo } from "@/components/icons";
-import { Badge } from "@/components/ui/badge";
 
 export default function DashboardLayout({
   children,
@@ -43,7 +42,7 @@ export default function DashboardLayout({
   const pathname = usePathname();
 
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={false}>
       <div className="min-h-screen w-full">
         <Sidebar>
           <SidebarHeader>
@@ -75,7 +74,7 @@ export default function DashboardLayout({
                   isActive={pathname === "/dashboard/tasks"}
                   tooltip="Tasks"
                 >
-                  <Link href="#">
+                  <Link href="/dashboard/tasks">
                     <ListChecks />
                     <span className="font-headline">Tasks</span>
                   </Link>
@@ -87,7 +86,7 @@ export default function DashboardLayout({
                   isActive={pathname === "/dashboard/reports"}
                   tooltip="Reports"
                 >
-                  <Link href="#">
+                  <Link href="/dashboard/reports">
                     <AreaChart />
                     <span className="font-headline">Reports</span>
                   </Link>
@@ -103,7 +102,7 @@ export default function DashboardLayout({
                   isActive={pathname === "/dashboard/settings"}
                   tooltip="Settings"
                 >
-                  <Link href="#">
+                  <Link href="/dashboard/settings">
                     <Settings />
                     <span className="font-headline">Settings</span>
                   </Link>
@@ -113,11 +112,11 @@ export default function DashboardLayout({
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
-          <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-16 sm:px-6">
-            <SidebarTrigger className="md:hidden" />
+          <header className="flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-16 sm:px-6">
+            <SidebarTrigger />
             <div className="flex-1">
-              <h1 className="font-headline text-lg font-semibold md:text-2xl">
-                Dashboard
+              <h1 className="font-headline text-lg font-semibold md:text-2xl capitalize">
+                {pathname.split("/").pop()?.replace("-", " ") || "Dashboard"}
               </h1>
             </div>
             <UserDropdown />
